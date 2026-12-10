@@ -1,0 +1,52 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study ToDo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <img class="app-icon" src="image/notebook.svg" alt="メモ帳">
+      <h1>Study ToDo</h1>
+    </header>
+
+    <form id="todo-form" class="todo-form">
+      <label for="subject-select">教科</label>
+      <select id="subject-select" required>
+        <option value="" selected disabled>教科を選択してください</option>
+        <option value="数学">数学</option>
+        <option value="英語系">英語系</option>
+        <option value="国語系">国語系</option>
+        <option value="社会系">社会系</option>
+        <option value="理科系">理科系</option>
+        <option value="その他">その他</option>
+      </select>
+
+      <label for="todo-input">やること</label>
+      <div class="form-row">
+        <input id="todo-input" type="text" maxlength="100" required>
+        <button type="submit">追加</button>
+      </div>
+    </form>
+
+    <section class="todo-section" aria-labelledby="todo-heading">
+      <div class="section-heading">
+        <h2 id="todo-heading">学習リスト</h2>
+      </div>
+
+      <div id="todo-list" class="todo-list"></div>
+
+      <p id="empty-message" class="empty-message">
+        ToDoはありません。
+      </p>
+    </section>
+
+    <footer>学習データはこのブラウザに保存されます。</footer>
+  </main>
+</body>
+</html>
