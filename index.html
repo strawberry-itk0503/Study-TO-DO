@@ -9,44 +9,183 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="app">
-    <header class="app-header">
-      <img class="app-icon" src="image/notebook.svg" alt="メモ帳">
-      <h1>Study ToDo</h1>
-    </header>
+  <div class="app-layout">
 
-    <form id="todo-form" class="todo-form">
-      <label for="subject-select">教科</label>
-      <select id="subject-select" required>
-        <option value="" selected disabled>教科を選択してください</option>
-        <option value="数学">数学</option>
-        <option value="英語系">英語系</option>
-        <option value="国語系">国語系</option>
-        <option value="社会系">社会系</option>
-        <option value="理科系">理科系</option>
-        <option value="その他">その他</option>
-      </select>
+    <!-- 左側：期限切れ＋タイマー・ストップウォッチ -->
+    <div class="left-sidebar">
 
-      <label for="todo-input">やること</label>
-      <div class="form-row">
-        <input id="todo-input" type="text" maxlength="100" required>
-        <button type="submit">追加</button>
+      <!-- 期限切れToDo専用スペース -->
+      <aside class="overdue-panel" aria-labelledby="overdue-heading">
+        <h2 id="overdue-heading" class="overdue-title">期限切れ</h2>
+        <p class="overdue-subtitle">OVERDUE</p>
+        <div id="overdue-list" class="todo-list overdue-list"></div>
+        <p id="overdue-empty-message" class="overdue-empty-message">
+          期限切れのToDoはありません。
+        </p>
+      </aside>
+
+      <!-- タイマー・ストップウォッチ専用スペース -->
+      <aside class="tools-panel" aria-label="タイマーとストップウォッチ">
+        <h2 class="tools-title">STUDY TOOLS</h2>
+
+        <div class="tool-card">
+          <h3>♡ TIMER</h3>
+          <div id="timer-display" class="tool-display">25:00</div>
+          <div class="timer-setting">
+            <label for="timer-minutes">時間（分）</label>
+            <input id="timer-minutes" type="number" min="1" max="180" value="25">
+          </div>
+          <div class="tool-buttons">
+            <button id="timer-start" type="button">スタート</button>
+            <button id="timer-pause" type="button">一時停止</button>
+            <button id="timer-reset" type="button">リセット</button>
+          </div>
+          <p id="timer-message" class="tool-message" aria-live="polite">集中して取り組もう ♡</p>
+        </div>
+
+        <div class="tool-card">
+          <h3>♡ STOPWATCH</h3>
+          <div id="stopwatch-display" class="tool-display">00:00:00</div>
+          <div class="tool-buttons">
+            <button id="stopwatch-start" type="button">スタート</button>
+            <button id="stopwatch-pause" type="button">一時停止</button>
+            <button id="stopwatch-reset" type="button">リセット</button>
+          </div>
+          <p class="tool-message">勉強時間を計ってみよう ♡</p>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- 中央：Study ToDo -->
+    <main class="app">
+      <header class="app-header">
+        <h1>Study ToDo</h1>
+      </header>
+
+      <form id="todo-form" class="todo-form">
+        <label for="subject-select">教科</label>
+        <select id="subject-select" required>
+          <option value="" selected disabled>教科を選択してください</option>
+          <option value="数学">数学</option>
+          <option value="英語系">英語系</option>
+          <option value="国語系">国語系</option>
+          <option value="社会系">社会系</option>
+          <option value="理科系">理科系</option>
+          <option value="その他">その他</option>
+        </select>
+
+        <label for="todo-input">やること</label>
+        <div class="form-row">
+          <input id="todo-input" type="text" maxlength="100" required>
+          <button type="submit">追加</button>
+        </div>
+
+        <label>日付（任意）</label>
+        <div class="date-picker">
+          <input id="todo-date" type="hidden">
+          <button id="date-picker-button" class="date-picker-button" type="button"
+            aria-expanded="false" aria-controls="calendar-popup">
+            <span id="date-picker-text">日付を選択する</span>
+            <span class="calendar-icon">▦</span>
+          </button>
+
+          <div id="calendar-popup" class="calendar-popup" hidden>
+            <div class="calendar-header">
+              <button id="prev-month" class="month-button" type="button" aria-label="前の月">‹</button>
+              <span id="calendar-month"></span>
+              <button id="next-month" class="month-button" type="button" aria-label="次の月">›</button>
+            </div>
+            <div class="calendar-weekdays">
+              <span>日</span><span>月</span><span>火</span><span>水</span>
+              <span>木</span><span>金</span><span>土</span>
+            </div>
+            <div id="calendar-days" class="calendar-days"></div>
+            <div class="calendar-footer">
+              <button id="clear-date" type="button">日付をクリア</button>
+              <button id="today-date" type="button">今日</button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <section class="todo-section" aria-labelledby="todo-heading">
+        <div class="section-heading">
+          <h2 id="todo-heading">学習リスト</h2>
+        </div>
+        <div id="todo-list" class="todo-list"></div>
+        <p id="empty-message" class="empty-message">ToDoはありません。</p>
+      </section>
+
+      <footer>学習データはこのブラウザに保存されます。</footer>
+    </main>
+
+    <!-- 右側：予定カレンダーと勉強時間記録 -->
+    <aside class="schedule-panel">
+      <h2 class="schedule-title">SCHEDULE</h2>
+      <p class="schedule-subtitle">予定カレンダー</p>
+
+      <div class="schedule-calendar">
+        <div class="schedule-calendar-header">
+          <button id="schedule-prev" type="button" aria-label="前の月">‹</button>
+          <span id="schedule-month"></span>
+          <button id="schedule-next" type="button" aria-label="次の月">›</button>
+        </div>
+        <div class="schedule-weekdays">
+          <span>日</span><span>月</span><span>火</span><span>水</span>
+          <span>木</span><span>金</span><span>土</span>
+        </div>
+        <div id="schedule-days" class="schedule-days"></div>
       </div>
-    </form>
 
-    <section class="todo-section" aria-labelledby="todo-heading">
-      <div class="section-heading">
-        <h2 id="todo-heading">学習リスト</h2>
+      <div class="schedule-legend">
+        <span class="legend-dot"></span>
+        期限あり
       </div>
 
-      <div id="todo-list" class="todo-list"></div>
+      <div class="schedule-agenda">
+        <h3 id="agenda-title">今日の予定</h3>
+        <div id="agenda-list"></div>
+      </div>
 
-      <p id="empty-message" class="empty-message">
-        ToDoはありません。
-      </p>
-    </section>
+      <section class="study-time-section">
+        <h3 class="study-time-title">STUDY TIME</h3>
+        <p class="study-time-subtitle">毎日の勉強時間を記録しよう</p>
 
-    <footer>学習データはこのブラウザに保存されます。</footer>
-  </main>
+        <div class="weekly-calendar">
+          <div class="weekly-calendar-header">
+            <button id="study-prev-week" type="button" aria-label="前の週">‹</button>
+            <span id="study-week-label"></span>
+            <button id="study-next-week" type="button" aria-label="次の週">›</button>
+          </div>
+          <div id="study-week-days" class="study-week-days"></div>
+        </div>
+
+        <div class="study-input-area">
+          <h4 id="study-selected-date">勉強時間を記録</h4>
+          <div class="study-input-row">
+            <label>
+              <span>時間</span>
+              <input id="study-hours" type="number" min="0" max="24" step="1" value="0">
+            </label>
+            <span class="study-unit">時間</span>
+            <label>
+              <span>分</span>
+              <input id="study-minutes" type="number" min="0" max="59" step="1" value="0">
+            </label>
+            <span class="study-unit">分</span>
+          </div>
+          <button id="save-study-time" class="study-save-button" type="button">勉強時間を保存</button>
+          <button id="reset-study-time" class="study-reset-button" type="button">この日の記録をリセット</button>
+        </div>
+
+        <div class="study-week-total">
+          <span>今週の勉強時間</span>
+          <strong id="study-week-total">0時間 0分</strong>
+        </div>
+      </section>
+    </aside>
+
+  </div>
 </body>
 </html>
